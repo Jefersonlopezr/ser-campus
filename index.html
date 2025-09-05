@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadmap Personal - Mi Ruta de Éxito</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --color-bg: #0f172a;
+            --color-primary: #2563eb;
+            --color-primary-light: #60a5fa;
+            --color-text-light: #e0e7ff;
+            --color-text-muted: #94a3b8;
+            --color-description-bg: #1e293b;
+            --color-description-border: #60a5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--color-bg);
+            font-family: 'Open Sans', sans-serif;
+            color: var(--color-text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-pic {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.6);
+            border: 3px solid var(--color-primary-light);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            box-shadow: 0 0 25px rgba(96, 165, 250, 0.9);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-text {
+            flex: 1 1 300px;
+            text-align: center;
+        }
+
+        .header-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 600;
+            color: var(--color-primary-light);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .header-text p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        .roadmap {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+            background: var(--color-description-bg);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 2rem;
+            bottom: 2rem;
+            width: 4px;
+            background: linear-gradient(180deg, var(--color-primary-light), var(--color-primary));
+            border-radius: 2px;
+            animation: drawLine 1.5s ease forwards;
+            transform-origin: top;
+            transform: scaleY(0);
+        }
+
+        @keyframes drawLine {
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 70px;
+            cursor: pointer;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            border: 2px solid var(--color-primary-light);
+            box-shadow: none;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .step label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #bfdbfe;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: color 0.3s ease;
+        }
+
+        .step label svg.icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-primary-light);
+            transition: transform 0.3s ease, fill 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .step:hover::before {
+            background: #3b82f6;
+            border-color: #93c5fd;
+        }
+
+        .step:hover label {
+            color: #93c5fd;
+        }
+
+        .step:hover label svg.icon {
+            transform: scale(1.2);
+            fill: #93c5fd;
+        }
+
+        .step input[type="checkbox"] {
+            display: none;
+        }
+
+        .description {
+            max-height: 0;
+            overflow: hidden;
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            padding-left: 0.5rem;
+            border-left: 3px solid var(--color-description-border);
+        }
+
+        .step input[type="checkbox"]:checked~.description {
+            max-height: 500px;
+            padding-top: 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-top: 0.5rem;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            padding-left: 0.5rem;
+            border-left: 3px solid var(--color-description-border);
+        }
+
+        /* Show description when checkbox checked */
+        .step input[type="checkbox"]:checked~.description {
+            max-height: 500px;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-text {
+                text-align: center;
+                flex: none;
+            }
+
+            .roadmap {
+                padding: 1.5rem 1.5rem;
+            }
+
+            .step {
+                padding-left: 60px;
+            }
+
+            .step::before {
+                left: 10px;
+                width: 32px;
+                height: 32px;
+                border-width: 2px;
+            }
+
+            .step label {
+                font-size: 1.1rem;
+            }
+
+            .step label svg.icon {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            max-width: 700px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="profile-pic" aria-label="Foto personal">
+            <img src="./4.jpeg" alt="Foto personal circular" />
+        </div>
+        <div class="header-text">
+            <h1>Mi Roadmap Personal</h1>
+            <p>La ruta hacia mis sueños y metas de vida, representada como un camino inspirador.</p>
+        </div>
+    </header>
+
+    <section class="roadmap" aria-label="Roadmap personal">
+        <!-- Step 1 -->
+        <div class="step">
+            <input type="checkbox" id="step1" />
+            <label for="step1" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7v7c0 5 10 8 10 8s10-3 10-8V7l-10-5z" />
+                </svg>
+                1. Terminar mi formación en CampusLands
+            </label>
+            <div class="description">
+                <p>
+                    Completar con éxito mi formación en CampusLands es el primer paso fundamental para adquirir las
+                    habilidades técnicas y conocimientos necesarios que me permitirán desarrollarme profesionalmente.
+                    Este proceso incluye dominar tecnologías, realizar proyectos prácticos y obtener certificaciones que
+                    validen mi aprendizaje.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <input type="checkbox" id="step2" />
+            <label for="step2" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 6V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2" />
+                    <rect x="2" y="6" width="20" height="14" rx="2" ry="2" />
+                    <line x1="16" y1="10" x2="16" y2="14" />
+                    <line x1="12" y1="10" x2="12" y2="14" />
+                    <line x1="8" y1="10" x2="8" y2="14" />
+                </svg>
+                2. Obtener un empleo
+            </label>
+            <div class="description">
+                <p>
+                    Conseguir un empleo estable y acorde a mi formación me permitirá aplicar mis conocimientos en un
+                    entorno real, ganar experiencia profesional y comenzar a construir una carrera sólida. Buscaré
+                    oportunidades que me desafíen y me permitan crecer dentro de la empresa.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <input type="checkbox" id="step3" />
+            <label for="step3" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
+                3. Continuar en capacitación constante
+            </label>
+            <div class="description">
+                <p>
+                    La tecnología y el mundo laboral evolucionan rápidamente, por lo que es vital mantenerme actualizado
+                    mediante cursos, talleres, certificaciones y autoaprendizaje. Esto me permitirá adaptarme a nuevos
+                    retos y mejorar continuamente mis habilidades.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <input type="checkbox" id="step4" />
+            <label for="step4" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1v22" />
+                    <path d="M5 12h14" />
+                    <circle cx="12" cy="12" r="10" />
+                </svg>
+                4. Tener estabilidad financiera
+            </label>
+            <div class="description">
+                <p>
+                    Alcanzar una estabilidad financiera implica administrar mis ingresos y gastos de manera responsable,
+                    ahorrar y planificar para el futuro. Esto me brindará tranquilidad y la capacidad de tomar
+                    decisiones importantes sin preocupaciones económicas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step">
+            <input type="checkbox" id="step5" />
+            <label for="step5" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 8v8" />
+                    <path d="M8 12h8" />
+                    <circle cx="12" cy="12" r="10" />
+                </svg>
+                5. Diversificar ingresos
+            </label>
+            <div class="description">
+                <p>
+                    Para aumentar mi seguridad financiera, buscaré crear múltiples fuentes de ingresos, como
+                    inversiones, proyectos paralelos o emprendimientos. Esto me permitirá tener mayor libertad y reducir
+                    riesgos económicos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step">
+            <input type="checkbox" id="step6" />
+            <label for="step6" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="7" r="4" />
+                    <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
+                </svg>
+                6. Formar una familia
+            </label>
+            <div class="description">
+                <p>
+                    Construir una familia amorosa y estable es una meta personal que me brindará apoyo emocional y
+                    felicidad. Compartiré momentos significativos y creceré junto a mis seres queridos, creando un
+                    entorno de confianza y cariño.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step">
+            <input type="checkbox" id="step7" />
+            <label for="step7" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h18" />
+                    <path d="M12 3v18" />
+                </svg>
+                7. Realizar un emprendimiento
+            </label>
+            <div class="description">
+                <p>
+                    Lanzar mi propio negocio o proyecto emprendedor me permitirá innovar, aplicar mis ideas y contribuir
+                    a la sociedad. Este paso requiere planificación, dedicación y aprendizaje constante para lograr el
+                    éxito.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="step">
+            <input type="checkbox" id="step8" />
+            <label for="step8" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                </svg>
+                8. Mantener una buena salud
+            </label>
+            <div class="description">
+                <p>
+                    Priorizar mi bienestar físico y mental es esencial para disfrutar de una vida plena y productiva.
+                    Adoptaré hábitos saludables, practicaré ejercicio regularmente y cuidaré mi salud emocional.
+                </p>
+            </div>
+        </div>
+
+        <!-- Step 9 -->
+        <div class="step">
+            <input type="checkbox" id="step9" />
+            <label for="step9" tabindex="0">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 17v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                9. Disfrutar de mi vida con los más queridos
+            </label>
+            <div class="description">
+                <p>
+                    Finalmente, compartir momentos de calidad con mi familia y amigos más cercanos me permitirá crear
+                    recuerdos inolvidables y vivir una vida llena de felicidad y gratitud. Valoraré cada instante y
+                    fortaleceré mis relaciones personales.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Este roadmap representa mi visión personal y puede evolucionar con el tiempo. ¡Cada paso es una oportunidad
+            para crecer!</p>
+    </footer>
+</body>
+
+</html>
